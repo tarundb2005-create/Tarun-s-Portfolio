@@ -3,6 +3,7 @@ import { motion } from "motion/react";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { Loader } from "@/components/Loader";
 import { useState } from "react";
+import { Database, Network } from "lucide-react";
 import heroSignpost from "@/assets/hero-signpost.jpg";
 import portrait from "@/assets/tarun-portrait.png";
 import work1 from "@/assets/work-1.png";
@@ -15,10 +16,76 @@ export const Route = createFileRoute("/")({
 });
 
 const works = [
-  { img: work1, title: "edge to cloud RAG", tag: "RAG / 2026", rotate: "-rotate-2", link: "https://github.com/tarundb2005-create/edge-cloud-rag" },
-  { img: work2, title: "Trading AI Bot", tag: "AI BOT / 2026", rotate: "rotate-1" },
-  { img: work3, title: "ML Stocks Predictor", tag: "STOCK PREDICTOR / 2025", rotate: "-rotate-1", link: "https://github.com/tarundb2005-create/ML-Stock-Predictor" },
-  { img: work4, title: "Open Source \nContribution", tag: "OPEN SOURCE / 2023", rotate: "rotate-2", link: "https://github.com/tarundb2005-create/first-contributions" },
+  { 
+    img: work1, 
+    title: "edge to cloud RAG", 
+    desc: "Designed and developed an Edge-to-Cloud RAG system that intelligently routes user queries between edge devices and the cloud for efficient AI inference. Built a scalable backend using FastAPI, LangChain, ChromaDB, and Qwen (Ollama) to perform semantic search and context-aware response generation from embedded documents. The architecture improves response quality, reduces unnecessary cloud computation, and demonstrates practical implementation of modern Generative AI and vector search technologies.", 
+    tag: "RAG / 2026", 
+    rotate: "-rotate-2", 
+    link: "https://github.com/tarundb2005-create/edge-cloud-rag",
+    techStack: [
+      { type: 'icon', name: 'python', label: 'Python' },
+      { type: 'icon', name: 'fastapi', label: 'FastAPI' },
+      { type: 'icon', name: 'langchain', label: 'LangChain' },
+      { type: 'icon', name: 'ollama', label: 'Qwen (Ollama)' },
+      { type: 'lucide', Icon: Database, label: 'ChromaDB' },
+      { type: 'lucide', Icon: Network, label: 'REST API' },
+      { type: 'icon', name: 'git', label: 'Git' },
+      { type: 'icon', name: 'github', label: 'GitHub' }
+    ]
+  },
+  { 
+    img: work2, 
+    title: "Trading AI Bot", 
+    desc: "Developed an AI-powered automated cryptocurrency trading bot that analyzes real-time market data, technical indicators, and market sentiment to identify trading opportunities. The system uses machine learning models to generate buy, sell, and hold signals while incorporating risk management strategies, portfolio monitoring, and automated trade execution. Built with a scalable backend architecture, the bot is designed for real-time decision-making and continuous market analysis.", 
+    tag: "AI BOT / 2026", 
+    rotate: "rotate-1", 
+    techStack: [
+      { type: 'icon', name: 'python', label: 'Python' },
+      { type: 'icon', name: 'fastapi', label: 'FastAPI' },
+      { type: 'icon', name: 'scikitlearn', label: 'Scikit-learn' },
+      { type: 'icon', name: 'tensorflow', label: 'TensorFlow' },
+      { type: 'icon', name: 'keras', label: 'Keras' },
+      { type: 'icon', name: 'pandas', label: 'Pandas' },
+      { type: 'icon', name: 'numpy', label: 'NumPy' },
+      { type: 'icon', name: 'redis', label: 'Redis' },
+      { type: 'icon', name: 'postgresql', label: 'PostgreSQL' },
+      { type: 'icon', name: 'docker', label: 'Docker' },
+      { type: 'icon', name: 'github', label: 'GitHub' }
+    ]
+  },
+  { 
+    img: work3, 
+    title: "ML Stocks Predictor", 
+    desc: "Developed a Machine Learning-based Stock Price Prediction System that analyzes historical stock market data and technical indicators to forecast future price movements. The application performs data preprocessing, feature engineering, model training, and predictive analysis to generate actionable insights through an interactive dashboard. Designed with a scalable architecture, it enables real-time market analysis and supports data-driven investment decisions.", 
+    tag: "STOCK PREDICTOR / 2025", 
+    rotate: "-rotate-1", 
+    link: "https://github.com/tarundb2005-create/ML-Stock-Predictor", 
+    techStack: [
+      { type: 'icon', name: 'python', label: 'Python' },
+      { type: 'icon', name: 'fastapi', label: 'FastAPI' },
+      { type: 'icon', name: 'scikitlearn', label: 'Scikit-learn' },
+      { type: 'icon', name: 'pandas', label: 'Pandas' },
+      { type: 'icon', name: 'numpy', label: 'NumPy' },
+      { type: 'icon', name: 'plotly', label: 'Plotly' },
+      { type: 'icon', name: 'git', label: 'Git' },
+      { type: 'icon', name: 'github', label: 'GitHub' }
+    ]
+  },
+  { 
+    img: work4, 
+    title: "Open Source \nContribution", 
+    desc: "Made my first open-source contribution by collaborating on a public GitHub project, following industry-standard workflows such as issue tracking, branch management, code implementation, testing, and pull request submission. This experience strengthened my understanding of collaborative software development, version control, and community-driven development practices.", 
+    tag: "OPEN SOURCE / 2023", 
+    rotate: "rotate-2", 
+    link: "https://github.com/tarundb2005-create/first-contributions", 
+    techStack: [
+      { type: 'icon', name: 'git', label: 'Git' },
+      { type: 'icon', name: 'github', label: 'GitHub' },
+      { type: 'icon', name: 'python', label: 'Python' },
+      { type: 'icon', name: 'visualstudiocode', label: 'VS Code' }
+    ]
+  },
 ];
 
 function Index() {
@@ -187,39 +254,59 @@ function Index() {
             </div>
           </div>
 
-          <div className="grid md:grid-cols-2 gap-8 md:gap-12">
+          <div className="flex flex-col gap-16 md:gap-24">
             {works.map((w, i) => (
               <motion.a
                 key={w.title}
                 href={w.link || "#"}
                 target={w.link ? "_blank" : undefined}
                 rel={w.link ? "noopener noreferrer" : undefined}
-                initial={{ opacity: 0, y: 60 }}
+                initial={{ opacity: 0, y: 100 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-80px" }}
-                transition={{ duration: 0.7, delay: i * 0.05 }}
-                whileHover={{ y: -8 }}
-                className={`group relative block max-w-[80%] mx-auto ${i % 2 === 1 ? "md:mt-16" : ""}`}
+                viewport={{ once: true, margin: "-100px" }}
+                transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+                whileHover={{ scale: 0.98 }}
+                className={`group relative flex flex-col ${i % 2 === 1 ? "md:flex-row-reverse" : "md:flex-row"} bg-white/5 border border-white/10 rounded-3xl overflow-hidden hover:bg-white/10 transition-all duration-500 shadow-2xl`}
               >
-                <div className={`bg-white p-3 shadow-2xl ${w.rotate} group-hover:rotate-0 transition-transform duration-500`}>
-                  <div className="overflow-hidden aspect-square">
-                    <img
-                      src={w.img}
-                      alt={w.title}
-                      width={1000}
-                      height={1000}
-                      loading="lazy"
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                    />
-                  </div>
-                  <div className="flex items-center justify-between pt-3 pb-1 px-1 font-mono text-[10px] uppercase tracking-widest text-ink">
+                <div className={`w-full md:w-1/2 overflow-hidden aspect-video ${i % 2 === 1 ? "md:border-l" : "md:border-r"} border-b md:border-b-0 border-white/10`}>
+                  <img
+                    src={w.img}
+                    alt={w.title}
+                    width={1000}
+                    height={1000}
+                    loading="lazy"
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 grayscale-[30%] group-hover:grayscale-0"
+                  />
+                </div>
+                <div className="w-full md:w-1/2 p-8 md:p-12 lg:p-16 flex flex-col justify-center">
+                  <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-widest text-lime mb-6">
                     <span>{w.tag}</span>
                     <span>→ {String(i + 1).padStart(2, "0")}</span>
                   </div>
+                  <h3 className="font-display text-3xl md:text-5xl font-bold mb-6 group-hover:text-lime transition-colors whitespace-pre-line">
+                    {w.title}
+                  </h3>
+                  <p className="text-white/70 text-base md:text-lg leading-relaxed">
+                    {w.desc}
+                  </p>
+                  {w.techStack && w.techStack.length > 0 && (
+                    <div className="mt-8 flex flex-wrap gap-5 items-center">
+                      {w.techStack.map((tech, idx) => (
+                        <div key={idx} title={tech.label} className="opacity-60 group-hover:opacity-100 transition-opacity">
+                          {tech.type === 'icon' ? (
+                            <img 
+                              src={`https://cdn.simpleicons.org/${tech.name}/white`}
+                              alt={tech.label}
+                              className="h-6 w-auto"
+                            />
+                          ) : tech.Icon ? (
+                            <tech.Icon className="h-6 w-6 text-white" />
+                          ) : null}
+                        </div>
+                      ))}
+                    </div>
+                  )}
                 </div>
-                <h3 className="mt-6 font-display text-3xl md:text-4xl font-bold group-hover:text-lime transition-colors">
-                  {w.title}
-                </h3>
               </motion.a>
             ))}
           </div>
