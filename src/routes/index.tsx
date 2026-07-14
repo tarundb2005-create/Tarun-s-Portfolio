@@ -1,6 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { motion } from "motion/react";
 import { SmoothScroll } from "@/components/SmoothScroll";
+import { Loader } from "@/components/Loader";
+import { useState } from "react";
 import heroSignpost from "@/assets/hero-signpost.jpg";
 import portrait from "@/assets/tarun-portrait.png";
 import work1 from "@/assets/work-1.png";
@@ -20,8 +22,11 @@ const works = [
 ];
 
 function Index() {
+  const [loading, setLoading] = useState(true);
+
   return (
     <div className="min-h-screen bg-paper text-ink font-body">
+      {loading && <Loader onDone={() => setLoading(false)} />}
       <SmoothScroll />
 
       {/* NAV */}
